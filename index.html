@@ -7,93 +7,177 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="top-stats" id="statsBar" aria-label="إحصائيات سريعة" aria-live="polite">
-    <div class="top-stats__inner">
-      <div class="top-stat top-stat--total">
-        <span class="top-stat__icon" aria-hidden="true">◆</span>
-        <div class="top-stat__text">
-          <span class="top-stat__value" id="statTotal">0</span>
-          <span class="top-stat__label">إجمالي المواد</span>
+  <div class="layout">
+    <aside class="sidebar" aria-label="القائمة الجانبية">
+      <div class="sidebar__brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <p class="brand-title">مخزون المنزل</p>
+          <p class="brand-sub">إدارة المواد</p>
         </div>
+        <button type="button" class="icon-btn icon-btn--round sidebar__close" id="sidebarCloseBtn" aria-label="إغلاق القائمة">
+          <span aria-hidden="true">×</span>
+        </button>
       </div>
-      <div class="top-stat top-stat--warn">
-        <span class="top-stat__icon" aria-hidden="true">!</span>
-        <div class="top-stat__text">
-          <span class="top-stat__value" id="statLow">0</span>
-          <span class="top-stat__label">قريب من النفاد</span>
+
+      <nav class="nav">
+        <a class="nav__item nav__item--active" href="#/dashboard" data-nav="dashboard" aria-current="page">
+          <span class="nav__icon" aria-hidden="true">▦</span>
+          <span class="nav__label">لوحة التحكم</span>
+        </a>
+        <a class="nav__item" href="#/inventory" data-nav="inventory">
+          <span class="nav__icon" aria-hidden="true">▤</span>
+          <span class="nav__label">المخزون</span>
+        </a>
+        <a class="nav__item" href="#/low" data-nav="low">
+          <span class="nav__icon" aria-hidden="true">⚑</span>
+          <span class="nav__label">قارب على النفاد</span>
+        </a>
+        <div class="nav__spacer"></div>
+        <button type="button" class="nav__item nav__item--btn" id="openAddBtn">
+          <span class="nav__icon" aria-hidden="true">＋</span>
+          <span class="nav__label">إضافة مادة</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <p class="sidebar__hint">البيانات تُحفظ محلياً على جهازك فقط.</p>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar" aria-label="الشريط العلوي">
+        <button type="button" class="icon-btn icon-btn--round topbar__menu" id="sidebarOpenBtn" aria-label="فتح القائمة">
+          <span aria-hidden="true">≡</span>
+        </button>
+        <div class="topbar__title">
+          <h1 class="page-title" id="pageTitle">لوحة التحكم</h1>
+          <p class="page-subtitle" id="pageSubtitle">نظرة سريعة على مخزون المنزل</p>
         </div>
-      </div>
-      <div class="top-stat top-stat--cats">
-        <span class="top-stat__icon" aria-hidden="true">◇</span>
-        <div class="top-stat__text">
-          <span class="top-stat__value" id="statCategories">0</span>
-          <span class="top-stat__label">تصنيفات مستخدمة</span>
+
+        <div class="topbar__search" role="search">
+          <span class="topbar__search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="searchInput" class="topbar__search-input" placeholder="ابحث عن مادة…">
         </div>
-      </div>
+
+        <div class="topbar__actions">
+          <button type="button" class="icon-btn icon-btn--round" id="bellBtn" title="تنبيه" aria-label="تنبيه">
+            <span aria-hidden="true">🔔</span>
+          </button>
+          <div class="avatar" aria-label="المستخدم">
+            <span aria-hidden="true">م</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- صفحة: لوحة التحكم -->
+        <section class="view view--active" id="viewDashboard" data-view="dashboard" aria-label="لوحة التحكم">
+          <section class="stats-row" id="statsBar" aria-label="إحصائيات سريعة" aria-live="polite">
+          <div class="stat-card stat-card--blue">
+            <p class="stat-card__label">إجمالي المواد</p>
+            <p class="stat-card__value" id="statTotal">0</p>
+            <div class="stat-card__pill">اليوم</div>
+          </div>
+          <button type="button" class="stat-card stat-card--amber stat-card--clickable" id="lowStatCard" aria-label="مواد قارب على النفاد (اضغط للعرض)">
+            <p class="stat-card__label">قريب من النفاد</p>
+            <p class="stat-card__value" id="statLow">0</p>
+            <div class="stat-card__pill">هذا الأسبوع</div>
+          </button>
+          <div class="stat-card stat-card--cyan">
+            <p class="stat-card__label">تصنيفات مستخدمة</p>
+            <p class="stat-card__value" id="statCategories">0</p>
+            <div class="stat-card__pill">هذا الشهر</div>
+          </div>
+          </section>
+
+          <section class="dashboard-grid">
+          <section class="panel panel--filters" aria-label="بحث وتصفية">
+            <div class="panel__head">
+              <h2 class="panel__title">بحث وتصفية</h2>
+              <span class="badge badge--soft">سريع</span>
+            </div>
+            <div class="filters">
+              <label class="field field--grow">
+                <span class="field__label">بحث بالاسم</span>
+                <input type="search" id="searchInputMirror" class="input" placeholder="مثال: أرز، زيت، شاي…" autocomplete="off">
+              </label>
+              <div class="field-row">
+                <label class="field">
+                  <span class="field__label">التصنيف</span>
+                  <select id="filterCategory" class="select"></select>
+                </label>
+                <label class="field">
+                  <span class="field__label">الحالة</span>
+                  <select id="filterStatus" class="select">
+                    <option value="all">الكل</option>
+                    <option value="good">جيد</option>
+                    <option value="low">قارب على النفاد</option>
+                  </select>
+                </label>
+              </div>
+              <div class="panel__actions">
+                <button type="button" class="btn btn--primary" id="openAddBtnInline">+ إضافة مادة جديدة</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel panel--alert" aria-labelledby="lowStockHeading">
+            <div class="panel__head">
+              <h2 id="lowStockHeading" class="panel__title">المواد التي قاربت على النفاد</h2>
+              <span class="badge" id="lowStockCount">0</span>
+            </div>
+            <div class="low-stock-list" id="lowStockList">
+              <p class="empty-hint" id="lowStockEmpty">لا توجد مواد تحتاج تعبئة حالياً — رائع!</p>
+            </div>
+          </section>
+          </section>
+        </section>
+
+        <!-- صفحة: المخزون -->
+        <section class="view" id="viewInventory" data-view="inventory" aria-label="المخزون">
+          <section class="panel panel--inventory" aria-labelledby="inventoryHeading">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title" id="inventoryHeading">المخزون</h2>
+              <p class="panel__sub">بطاقات حديثة — استخدم الأزرار لتحديث الكميات</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="openAddBtnMini">+ إضافة</button>
+          </div>
+          <div class="cards-grid" id="itemsGrid" role="list" aria-labelledby="inventoryHeading"></div>
+          <p class="empty-state" id="gridEmpty" hidden>لا توجد مواد تطابق البحث أو التصفية.</p>
+          </section>
+        </section>
+
+        <!-- صفحة: قارب على النفاد -->
+        <section class="view" id="viewLow" data-view="low" aria-label="قارب على النفاد">
+          <section class="panel panel--alert" aria-labelledby="lowStockHeading2">
+            <div class="panel__head">
+              <h2 id="lowStockHeading2" class="panel__title">قارب على النفاد</h2>
+              <span class="badge" id="lowStockCount2">0</span>
+            </div>
+            <div class="low-stock-list" id="lowStockList2">
+              <p class="empty-hint" id="lowStockEmpty2">لا توجد مواد تحتاج تعبئة حالياً — رائع!</p>
+            </div>
+            <div class="panel__actions">
+              <button type="button" class="btn btn--primary" id="goInventoryBtn">عرض المخزون</button>
+            </div>
+          </section>
+        </section>
+
+        <footer class="footer">
+          <p>البيانات تُحفظ محلياً على جهازك فقط. افتح الملف من المتصفح لمواصلة الاستخدام.</p>
+          <!--
+            =============================================================================
+            فضاء التطوير المستقبلي (Future extensions):
+            - قائمة مشتريات: ربط المواد المنخفضة بقائمة شراء قابلة للطباعة/المشاركة
+            - وصفات طبخ: ربط المخزون بالمكونات المطلوبة لكل وصفة
+            - تنبيهات أذكى: جدولة تذكير، تنبيهات متصفح، أو تصدير تقرير
+            =============================================================================
+          -->
+        </footer>
+      </main>
     </div>
-  </div>
-
-  <div class="app">
-    <header class="header">
-      <div class="header__brand">
-        <h1 class="header__title">مخزون المنزل</h1>
-        <p class="header__subtitle">تتبّع المواد الغذائية والاستهلاكية دون مفاجآت</p>
-      </div>
-    </header>
-
-    <section class="panel panel--alert" aria-labelledby="lowStockHeading">
-      <div class="panel__head">
-        <h2 id="lowStockHeading" class="panel__title">المواد التي قاربت على النفاد</h2>
-        <span class="badge badge--soft" id="lowStockCount">0</span>
-      </div>
-      <div class="low-stock-list" id="lowStockList">
-        <p class="empty-hint" id="lowStockEmpty">لا توجد مواد تحتاج تعبئة حالياً — رائع!</p>
-      </div>
-    </section>
-
-    <section class="toolbar" aria-label="بحث وتصفية">
-      <div class="toolbar__row">
-        <label class="field field--grow">
-          <span class="field__label">بحث بالاسم</span>
-          <input type="search" id="searchInput" class="input" placeholder="مثال: أرز، زيت، شاي…" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field__label">التصنيف</span>
-          <select id="filterCategory" class="select"></select>
-        </label>
-        <label class="field">
-          <span class="field__label">الحالة</span>
-          <select id="filterStatus" class="select">
-            <option value="all">الكل</option>
-            <option value="good">جيد</option>
-            <option value="low">قارب على النفاد</option>
-          </select>
-        </label>
-      </div>
-      <button type="button" class="btn btn--primary" id="openAddBtn">+ إضافة مادة جديدة</button>
-    </section>
-
-    <main class="main">
-      <div class="main__head">
-        <h2 class="main__title" id="inventoryHeading">المخزون</h2>
-        <p class="main__hint">بطاقات تفاعلية — استخدم الأزرار لتحديث الكميات</p>
-      </div>
-      <h2 class="sr-only">جميع المواد</h2>
-      <div class="cards-grid" id="itemsGrid" role="list" aria-labelledby="inventoryHeading"></div>
-      <p class="empty-state" id="gridEmpty" hidden>لا توجد مواد تطابق البحث أو التصفية.</p>
-    </main>
-
-    <footer class="footer">
-      <p>البيانات تُحفظ محلياً على جهازك فقط. افتح الملف من المتصفح لمواصلة الاستخدام.</p>
-      <!--
-        =============================================================================
-        فضاء التطوير المستقبلي (Future extensions):
-        - قائمة مشتريات: ربط المواد المنخفضة بقائمة شراء قابلة للطباعة/المشاركة
-        - وصفات طبخ: ربط المخزون بالمكونات المطلوبة لكل وصفة
-        - تنبيهات أذكى: جدولة تذكير، تنبيهات متصفح، أو تصدير تقرير
-        =============================================================================
-      -->
-    </footer>
   </div>
 
   <!-- نموذج إضافة / تعديل -->
@@ -111,10 +195,6 @@
       </div>
       <form id="itemForm" class="modal__body">
         <input type="hidden" id="editItemId">
-        <label class="field">
-          <span class="field__label">اسم المادة <abbr title="مطلوب">*</abbr></span>
-          <input type="text" id="fName" class="input" required maxlength="120">
-        </label>
         <div class="field-row">
           <label class="field">
             <span class="field__label">الكمية الحالية <abbr title="مطلوب">*</abbr></span>
@@ -135,6 +215,27 @@
             <select id="fCategory" class="select" required></select>
           </label>
         </div>
+
+        <div class="name-picker" id="namePicker">
+          <div class="name-picker__head">
+            <p class="name-picker__title">اختيار سريع لتجنب تكرار نفس المنتج</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="clearExistingBtn" aria-label="إدخال اسم جديد">اسم جديد</button>
+          </div>
+          <div class="name-picker__row">
+            <label class="field field--grow">
+              <span class="field__label">منتج موجود ضمن نفس التصنيف</span>
+              <select id="existingItemSelect" class="select"></select>
+            </label>
+            <button type="button" class="btn btn--add-qty" id="useSelectedItemBtn" disabled>إضافة لهذا المنتج</button>
+          </div>
+          <div class="name-picker__or" aria-hidden="true">أو</div>
+        </div>
+
+        <label class="field" id="nameField">
+          <span class="field__label">اسم المادة <abbr title="مطلوب">*</abbr></span>
+          <input type="text" id="fName" class="input" required maxlength="120">
+        </label>
+
         <p class="form-hint">عندما تصبح الكمية أقل أو تساوي حد التنبيه، تُعرض المادة كـ «قارب على النفاد».</p>
         <div class="modal__actions">
           <button type="button" class="btn btn--ghost btn--wide" data-close-modal>إلغاء</button>
@@ -169,6 +270,32 @@
         <div class="modal__actions">
           <button type="button" class="btn btn--ghost btn--wide" data-close-modal>إلغاء</button>
           <button type="button" class="btn btn--primary btn--wide" id="confirmQtyBtn">تأكيد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ما الجديد؟ -->
+  <div class="modal" id="whatsNewModal" role="dialog" aria-modal="true" aria-labelledby="whatsNewTitle" hidden>
+    <div class="modal__backdrop" data-close-modal tabindex="-1" aria-hidden="true"></div>
+    <div class="modal__dialog modal__dialog--narrow">
+      <div class="modal__header">
+        <div class="modal__header-text">
+          <p class="modal__eyebrow">تحديث جديد</p>
+          <h3 id="whatsNewTitle" class="modal__title">ما الجديد؟</h3>
+        </div>
+        <button type="button" class="icon-btn icon-btn--round" id="closeWhatsNewModal" aria-label="إغلاق">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="whats-new">
+          <p class="whats-new__version" id="whatsNewVersion"></p>
+          <p class="whats-new__summary" id="whatsNewSummary"></p>
+          <ul class="whats-new__list" id="whatsNewList"></ul>
+        </div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--primary btn--wide" id="ackWhatsNewBtn">فهمت</button>
         </div>
       </div>
     </div>
